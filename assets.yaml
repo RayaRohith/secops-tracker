@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx:1.19
+    owner: priya
+    criticality: high
+    internet_facing: true
+  payments-api:
+    image: node:14
+    owner: tom
+    criticality: critical
+    internet_facing: true
+  reports:
+    image: python:3.8
+    owner: sara
+    criticality: medium
+    internet_facing: false
+  customer-db:
+    image: postgres:12
+    owner: ali
+    criticality: critical
+    internet_facing: false
