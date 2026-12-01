@@ -49,7 +49,9 @@ class JiraClient:
         body = {"type": "doc", "version": 1,
                 "content": [{"type": "paragraph", "content": [{"type": "text", "text": text}]}]}
         self._request("POST", f"/rest/api/3/issue/{key}/comment", json={"body": body})
-
+    
+    def update_fields(self, key: str, fields: dict) -> None:
+        self._request("PUT", f"/rest/api/3/issue/{key}", json={"fields": fields})
 
 if __name__ == "__main__":
     me = JiraClient().whoami()

@@ -1,0 +1,53 @@
+# NorthBridge Pay - Information Security Risk Register (owner: CISO)
+risks:
+  - id: R-001
+    title: Compromise or outage of payment processing
+    description: Attackers exploit vulnerabilities in the payments API to steal payment data or disrupt payments.
+    risk_owner: Head of Payments
+    services: [payments-api]
+    inherent: {likelihood: 5, impact: 5}
+    target: {likelihood: 2}
+    treatment: Mitigate
+    controls: [Risk-based remediation policy v1.0, Weekly vulnerability scanning, SLA tracking and escalation]
+    iso27001: [A.8.8 Management of technical vulnerabilities, A.5.7 Threat intelligence]
+    nist_csf: [ID.RA-01, PR.PS-02]
+    review_date: 2027-03-01
+
+  - id: R-002
+    title: Customer data breach via the database
+    description: Vulnerabilities in the customer database allow unauthorised access to personal data.
+    risk_owner: Head of Platform
+    services: [customer-db]
+    inherent: {likelihood: 4, impact: 5}
+    target: {likelihood: 1}
+    treatment: Mitigate
+    controls: [Risk-based remediation policy v1.0, Network isolation, Weekly vulnerability scanning]
+    iso27001: [A.8.8 Management of technical vulnerabilities, A.8.12 Data leakage prevention]
+    nist_csf: [ID.RA-01, PR.DS-01]
+    review_date: 2027-03-01
+
+  - id: R-003
+    title: Customer website takeover or outage
+    description: Exploitable flaws in the public website allow defacement, denial of service or session theft.
+    risk_owner: Head of Digital
+    services: [web]
+    inherent: {likelihood: 5, impact: 4}
+    target: {likelihood: 2}
+    treatment: Mitigate
+    controls: [Risk-based remediation policy v1.0, Weekly vulnerability scanning, SLA tracking and escalation]
+    iso27001: [A.8.8 Management of technical vulnerabilities, A.8.20 Network security]
+    nist_csf: [ID.RA-01, PR.PS-02]
+    review_date: 2027-03-01
+
+  - id: R-004
+    title: Compromise of internal reporting system
+    description: Outdated components in the internal reports service give a foothold for lateral movement.
+    risk_owner: Head of Data
+    services: [reports]
+    inherent: {likelihood: 3, impact: 3}
+    target: {likelihood: 1}
+    treatment: Mitigate
+    controls: [Routine patching, Internal network only]
+    iso27001: [A.8.8 Management of technical vulnerabilities]
+    nist_csf: [ID.RA-01]
+    review_date: 2027-03-01

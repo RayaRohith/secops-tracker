@@ -16,3 +16,5 @@ sla_days:
 
 at_risk_days: 2
 risk_acceptance_after_days: 7
+
+risk_appetite_score: 9
