@@ -1,4 +1,5 @@
 import argparse
+import os
 import html
 import webbrowser
 from datetime import date
@@ -34,12 +35,12 @@ def build_html(m: dict, previous: dict) -> str:
     e, k = html.escape, m["kris"]
     above = [r for r in m["risks"] if r["above_appetite"]]
     parts = [
-        f"<p><strong>Reporting date:</strong> {m['as_of']} | <strong>Source:</strong> "
-        "SecOps Tracker (Trivy, CISA KEV, EPSS, Jira)</p>",
+        (f"<p><strong>Reporting date:</strong> {m['as_of']} | <strong>Source:</strong> "
+        "SecOps Tracker (Trivy, CISA KEV, EPSS, Jira)</p>"),
         "<h2>Headline</h2>",
-        f"<p>{k['open_p1']} P1 and {k['open_p2']} P2 fixes are open, and {k['breached']} are past their "
+        (f"<p>{k['open_p1']} P1 and {k['open_p2']} P2 fixes are open, and {k['breached']} are past their "
         f"deadline. SLA compliance is {k['sla_compliance_pct']}%. {len(above)} of {len(m['risks'])} "
-        "business risks are above appetite.</p>",
+        "business risks are above appetite.</p>"),
         "<h2>Key risk indicators</h2>",
         "<table><tbody><tr><th>KRI</th><th>Value</th><th>Trend vs last report</th></tr>",
     ]
@@ -50,8 +51,8 @@ def build_html(m: dict, previous: dict) -> str:
     parts.append("</tbody></table>")
 
     parts += ["<h2>Risk register</h2>",
-              "<table><tbody><tr><th>Risk</th><th>Owner</th><th>Inherent</th><th>Current</th>"
-              "<th>Target</th><th>Appetite</th></tr>"]
+              ("<table><tbody><tr><th>Risk</th><th>Owner</th><th>Inherent</th><th>Current</th>"
+              "<th>Target</th><th>Appetite</th></tr>")]
     for r in m["risks"]:
         parts.append(f"<tr><td>{e(r['id'])}: {e(r['title'])}</td><td>{e(r['owner'])}</td>"
                      f"<td>{r['inherent']} ({r['inherent_rating']})</td>"
@@ -98,7 +99,9 @@ def main():
     preview.write_text(f"<html><body style='font-family:sans-serif'>{body}</body></html>", encoding="utf-8")
     print(f"KRIs: {metrics['kris']}")
     print(f"Preview saved to {preview}")
-    webbrowser.open(preview.resolve().as_uri())
+
+    if not os.getenv("CI"):
+        webbrowser.open(preview.resolve().as_uri())
 
     if args.publish:
         year, week, _ = today.isocalendar()

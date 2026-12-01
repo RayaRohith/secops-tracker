@@ -1,0 +1,7 @@
+pydantic
+pyyaml
+requests
+python-dotenv
+duckdb
+pytest
+ruff

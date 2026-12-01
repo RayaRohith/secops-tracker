@@ -1,0 +1,82 @@
+name: SecOps automation
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # Daily 07:17 UTC: scan, ticket, chase
+    - cron: "37 7 * * 1"   # Monday 07:37 UTC: risk register and weekly report
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "Also update the risk register and publish the weekly report"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: secops
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: src
+  JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+  JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+  JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+  JIRA_PROJECT_KEY: ${{ secrets.JIRA_PROJECT_KEY }}
+  CONFLUENCE_SPACE_KEY: ${{ secrets.CONFLUENCE_SPACE_KEY }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Install Trivy
+        run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+
+      - name: Scan services
+        run: python -m secops_tracker.scan
+
+      - name: Create Jira tickets for new P1/P2 fixes
+        run: python -m secops_tracker.jira_sync --apply
+
+      - name: SLA reminders and escalations
+        run: python -m secops_tracker.tracker --apply
+
+      - name: Restore KRI history
+        if: github.event.schedule == '37 7 * * 1' || inputs.weekly == true
+        uses: actions/cache/restore@v4
+        with:
+          path: secops.duckdb
+          key: kri-history-${{ github.run_id }}
+          restore-keys: kri-history-
+
+      - name: Weekly risk register and leadership report
+        if: github.event.schedule == '37 7 * * 1' || inputs.weekly == true
+        run: |
+          python -m secops_tracker.risk_sync --apply
+          python -m secops_tracker.report --publish
+
+      - name: Save KRI history
+        if: github.event.schedule == '37 7 * * 1' || inputs.weekly == true
+        uses: actions/cache/save@v4
+        with:
+          path: secops.duckdb
+          key: kri-history-${{ github.run_id }}
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secops-evidence-${{ github.run_id }}
+          path: outputs/
+          if-no-files-found: ignore
+          retention-days: 30

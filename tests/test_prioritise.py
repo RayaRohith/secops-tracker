@@ -5,9 +5,9 @@ POLICY = {"epss_threshold": 0.10, "sla_days": {"P1": 7, "P2": 14, "P3": 30, "P4"
 
 
 def make(**overrides):
-    base = dict(service="web", owner="priya", criticality="high", internet_facing=True,
-                cve_id="CVE-2024-0001", package="openssl", installed_version="1.0",
-                fixed_version="1.1", severity="HIGH")
+    base = {"service": "web", "owner": "priya", "criticality": "high", "internet_facing": True,
+                "cve_id": "CVE-2024-0001", "package": "openssl", "installed_version": "1.0",
+                "fixed_version": "1.1", "severity": "HIGH"}
     return Finding(**{**base, **overrides})
 
 

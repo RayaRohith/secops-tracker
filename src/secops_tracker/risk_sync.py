@@ -13,10 +13,10 @@ def risk_description(r: dict, a: dict) -> dict:
     return adf([
         f"Risk owner: {r['risk_owner']} | Treatment: {r['treatment']}",
         r["description"],
-        f"Inherent: {a['inherent']} ({a['inherent_rating']}) | Current: {a['current']} "
-        f"({a['current_rating']}) | Target: {a['target']}",
-        f"Open fix actions: {a['open_actions']} | Breached: {a['breached']} | "
-        f"Above appetite: {'YES' if a['above_appetite'] else 'No'}",
+        (f"Inherent: {a['inherent']} ({a['inherent_rating']}) | Current: {a['current']} "
+        f"({a['current_rating']}) | Target: {a['target']}"),
+        (f"Open fix actions: {a['open_actions']} | Breached: {a['breached']} | "
+        f"Above appetite: {'YES' if a['above_appetite'] else 'No'}"),
         f"Controls: {'; '.join(r['controls'])}",
         f"ISO 27001: {'; '.join(r['iso27001'])} | NIST CSF 2.0: {', '.join(r['nist_csf'])}",
         f"Next review: {r['review_date']}",

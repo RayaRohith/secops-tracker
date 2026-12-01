@@ -1,4 +1,6 @@
 import hashlib
+from datetime import date
+
 from pydantic import BaseModel, computed_field
 
 
@@ -25,7 +27,7 @@ class Finding(BaseModel):
 
 
 
-from datetime import date
+
 
 
 class PrioritisedFinding(Finding):
