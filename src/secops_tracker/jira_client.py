@@ -41,6 +41,15 @@ class JiraClient:
     def create_issue(self, fields: dict) -> dict:
         return self._request("POST", "/rest/api/3/issue", json={"fields": fields})
 
+    def update_labels(self, key: str, add=(), remove=()) -> None:
+        ops = [{"add": label} for label in add] + [{"remove": label} for label in remove]
+        self._request("PUT", f"/rest/api/3/issue/{key}", json={"update": {"labels": ops}})
+
+    def add_comment(self, key: str, text: str) -> None:
+        body = {"type": "doc", "version": 1,
+                "content": [{"type": "paragraph", "content": [{"type": "text", "text": text}]}]}
+        self._request("POST", f"/rest/api/3/issue/{key}/comment", json={"body": body})
+
 
 if __name__ == "__main__":
     me = JiraClient().whoami()

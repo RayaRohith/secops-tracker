@@ -9,3 +9,10 @@ sla_days:
   P2: 14
   P3: 30
   P4: 90
+
+
+
+
+
+at_risk_days: 2
+risk_acceptance_after_days: 7
