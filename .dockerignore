@@ -1,0 +1,8 @@
+.venv
+.env
+.git
+scans
+data
+outputs
+*.duckdb
+__pycache__

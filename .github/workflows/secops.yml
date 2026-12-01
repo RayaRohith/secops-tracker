@@ -42,14 +42,8 @@ jobs:
       - name: Install Trivy
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
 
-      - name: Scan services
-        run: python -m secops_tracker.scan
-
-      - name: Create Jira tickets for new P1/P2 fixes
-        run: python -m secops_tracker.jira_sync --apply
-
-      - name: SLA reminders and escalations
-        run: python -m secops_tracker.tracker --apply
+      - name: Daily pipeline (scan, ticket, escalate)
+        run: python -m secops_tracker.pipeline
 
       - name: Restore KRI history
         if: github.event.schedule == '37 7 * * 1' || inputs.weekly == true
@@ -64,7 +58,6 @@ jobs:
         run: |
           python -m secops_tracker.risk_sync --apply
           python -m secops_tracker.report --publish
-
       - name: Save KRI history
         if: github.event.schedule == '37 7 * * 1' || inputs.weekly == true
         uses: actions/cache/save@v4
