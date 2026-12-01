@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import duckdb
 import pandas as pd
@@ -43,12 +44,16 @@ else:
     st.success("No fixes are past their deadline.")
 
 st.subheader("KRI trend")
-try:
-    con = duckdb.connect("secops.duckdb", read_only=True)
-    history = con.execute("SELECT snapshot_date, kri, value FROM kri_snapshots").df()
-    con.close()
-    trend = history.pivot(index="snapshot_date", columns="kri", values="value")
-    st.line_chart(trend[[c for c in ["sla_compliance_pct"] if c in trend]])
-    st.line_chart(trend[[c for c in ["open_p1", "open_p2", "breached"] if c in trend]])
-except Exception:
+history_db = Path("secops.duckdb")
+if not history_db.exists():
     st.info("No history yet. Run the weekly report to start building trends.")
+else:
+    try:
+        con = duckdb.connect(str(history_db), read_only=True)
+        history = con.execute("SELECT snapshot_date, kri, value FROM kri_snapshots").df()
+        con.close()
+        trend = history.pivot(index="snapshot_date", columns="kri", values="value")
+        st.line_chart(trend[[c for c in ["sla_compliance_pct"] if c in trend]])
+        st.line_chart(trend[[c for c in ["open_p1", "open_p2", "breached"] if c in trend]])
+    except duckdb.Error:
+        st.info("No KRI history table yet. Run the weekly report to create it.")
