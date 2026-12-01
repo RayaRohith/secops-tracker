@@ -1,0 +1,11 @@
+# NorthBridge Pay - Vulnerability Remediation Policy v1.0
+# P1: actively exploited on an internet-facing or critical service
+# P2: actively exploited anywhere, or highly likely to be exploited on an exposed or critical service
+# P3: high or critical severity with a fix available
+# P4: everything else, fixed in routine patching
+epss_threshold: 0.10
+sla_days:
+  P1: 7
+  P2: 14
+  P3: 30
+  P4: 90
