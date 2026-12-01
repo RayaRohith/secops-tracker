@@ -1,6 +1,6 @@
 import argparse
-import os
 import html
+import os
 import webbrowser
 from datetime import date
 from pathlib import Path
