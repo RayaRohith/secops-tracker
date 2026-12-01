@@ -1,0 +1,1 @@
+Phase 2: Applied a written remediation policy using CISA KEV and EPSS. 18,394 findings were reduced to 11 P1 and 86 P2 actions. Kernel CVEs in container images were identified as likely false positives, because containers share the host kernel.
