@@ -24,6 +24,7 @@ class Finding(BaseModel):
 
 
 
+
 from datetime import date
 
 
@@ -35,3 +36,16 @@ class PrioritisedFinding(Finding):
     reason: str
     found_date: date
     due_date: date
+
+class RemediationAction(BaseModel):
+    action_key: str
+    service: str
+    owner: str
+    cve_id: str
+    packages: list[str]
+    fixed_versions: list[str]
+    priority: str
+    reason: str
+    due_date: date
+    epss: float
+    in_kev: bool

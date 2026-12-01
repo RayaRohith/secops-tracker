@@ -1,0 +1,7 @@
+# Approved suppressions. Every entry needs a reason, an approver and an expiry date.
+suppressions:
+  - id: SUP-001
+    package_prefix: linux-libc-dev
+    reason: Kernel header files only. Containers use the host kernel; host patching is tracked separately.
+    approved_by: CISO
+    expires: 2027-03-01
